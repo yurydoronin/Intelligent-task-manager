@@ -1,15 +1,11 @@
 package task.manager.infrastructure.output.adapters.postgres.entities
 
-import jakarta.persistence.Column
-import jakarta.persistence.Entity
-import jakarta.persistence.Id
-import jakarta.persistence.Table
+import jakarta.persistence.*
 import java.time.Instant
 import java.util.UUID
-import org.springframework.data.annotation.Version
 
 @Entity
-@Table(name = "task")
+@Table(name = "tasks")
 class TaskEntity private constructor(
     @Id
     val id: UUID,
@@ -35,16 +31,15 @@ class TaskEntity private constructor(
             createdAt: Instant,
             deadline: Instant?,
             completedAt: Instant?
-        ): TaskEntity =
-            TaskEntity(
-                id = id,
-                name = name,
-                description = description,
-                priority = priority,
-                status = status,
-                createdAt = createdAt,
-                deadline = deadline,
-                completedAt = completedAt
-            )
+        ) = TaskEntity(
+            id = id,
+            name = name,
+            description = description,
+            priority = priority,
+            status = status,
+            createdAt = createdAt,
+            deadline = deadline,
+            completedAt = completedAt
+        )
     }
 }

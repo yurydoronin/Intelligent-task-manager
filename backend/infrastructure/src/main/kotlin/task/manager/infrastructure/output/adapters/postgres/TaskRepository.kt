@@ -28,7 +28,7 @@ class TaskRepository(
             ?.toDomain()
 }
 
-private fun Task.toEntity(): TaskEntity =
+private fun Task.toEntity() =
     TaskEntity.of(
         id = id.id,
         name = name.value,
@@ -40,7 +40,7 @@ private fun Task.toEntity(): TaskEntity =
         completedAt = completedAt
     )
 
-private fun TaskEntity.toDomain(): Task =
+private fun TaskEntity.toDomain() =
     Task.restore(
         id = TaskId(id),
         name = Name.of(name),

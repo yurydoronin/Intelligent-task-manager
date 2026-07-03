@@ -1,5 +1,5 @@
 -- Таблица для Task
-CREATE TABLE task
+CREATE TABLE tasks
 (
     id           UUID PRIMARY KEY,
     name         VARCHAR(100)             NOT NULL,
@@ -12,18 +12,18 @@ CREATE TABLE task
 );
 
 -- базовые
-CREATE INDEX idx_task_priority ON task (priority);
-CREATE INDEX idx_task_deadline ON task (deadline);
+CREATE INDEX idx_task_priority ON tasks (priority);
+CREATE INDEX idx_task_deadline ON tasks (deadline);
 
 -- комбинированный (покрывает status, priority, deadline)
 CREATE INDEX idx_task_status_priority_deadline
-    ON task (status, priority, deadline);
+    ON tasks (status, priority, deadline);
 
 -- partial (активные задачи), ускоряет поиск: просроченные, ближайшие задачи, LLM summary
 CREATE INDEX idx_task_active
-    ON task (deadline) WHERE status IN ('WAIT', 'WORK');
+    ON tasks (deadline) WHERE status IN ('WAIT', 'WORK');
 
 -- полнотекстовый поиск
 CREATE INDEX idx_task_search
-    ON task
+    ON tasks
     USING GIN (to_tsvector('simple', name || ' ' || coalesce (description, '')));

@@ -60,17 +60,16 @@ class Task private constructor(
             createdAt: Instant,
             deadline: Instant?,
             completedAt: Instant?
-        ): Task =
-            Task(
-                id = id,
-                name = name,
-                description = description,
-                priority = priority,
-                status = status,
-                createdAt = createdAt,
-                deadline = deadline,
-                completedAt = completedAt
-            )
+        ) = Task(
+            id = id,
+            name = name,
+            description = description,
+            priority = priority,
+            status = status,
+            createdAt = createdAt,
+            deadline = deadline,
+            completedAt = completedAt
+        )
     }
 
     fun start(): Either<TaskError, Task> = either {

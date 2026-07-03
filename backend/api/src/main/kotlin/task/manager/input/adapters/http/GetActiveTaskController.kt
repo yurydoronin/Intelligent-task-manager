@@ -1,12 +1,16 @@
 package task.manager.input.adapters.http
 
+import arrow.core.Either
 import java.time.Instant
 import java.util.UUID
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RestController
 import task.manager.application.ports.input.queries.GetActiveTaskResult
 import task.manager.application.ports.input.queries.GetTaskUseCase
+import task.manager.types.error.BusinessError
 
 @RestController
 @RequestMapping("/api/v1/task/active")
@@ -14,7 +18,12 @@ class GetActiveTaskController(
     private val useCase: GetTaskUseCase
 ) {
     @GetMapping
-    fun get(): List<ActiveTaskResponse> = useCase.execute().toResponse()
+    fun get(): ResponseEntity<List<ActiveTaskResponse>> =
+        useCase.execute()
+            .fold(
+                ifLeft = { ResponseEntity.status(HttpStatus.NOT_FOUND).build() },
+                ifRight = { ResponseEntity.ok(it.toResponse()) }
+            )
 }
 
 /**

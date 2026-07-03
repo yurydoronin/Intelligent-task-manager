@@ -1,13 +1,15 @@
 package task.manager.application.ports.input.queries
 
+import arrow.core.Either
 import java.time.Instant
 import task.manager.domain.model.task.Name
 import task.manager.domain.model.task.Priority
 import task.manager.domain.model.task.Status
 import task.manager.domain.model.task.TaskId
+import task.manager.types.error.BusinessError
 
 interface GetTaskUseCase {
-    fun execute(): List<GetActiveTaskResult>
+    fun execute(): Either<BusinessError, List<GetActiveTaskResult>>
 }
 
 /**
