@@ -88,7 +88,7 @@ class Task private constructor(
     }
 
     fun markDone(timeProvider: TimeProvider): Either<TaskError, Task> = either {
-        ensure(status != Status.WORK) { TaskError.InvalidStatus }
+        ensure(status != Status.DONE) { TaskError.InvalidStatus }
 
         val now = timeProvider.now()
 

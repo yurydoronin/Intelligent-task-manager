@@ -18,9 +18,9 @@ allprojects {
 }
 
 subprojects {
-    apply(plugin = "org.jetbrains.kotlin.jvm")
-
-    extensions.configure<KotlinJvmProjectExtension> {
-        jvmToolchain(25)
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        extensions.configure<KotlinJvmProjectExtension> {
+            jvmToolchain(25)
+        }
     }
 }
