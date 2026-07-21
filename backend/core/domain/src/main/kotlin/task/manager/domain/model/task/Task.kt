@@ -10,7 +10,8 @@ import task.manager.types.time.TimeProvider
 /**
  * Корень агрегата task.
  */
-class Task private constructor(
+@ConsistentCopyVisibility
+data class Task private constructor(
     val id: TaskId,
     val name: Name,
     val description: String?,
@@ -75,16 +76,7 @@ class Task private constructor(
     fun start(): Either<TaskError, Task> = either {
         ensure(status == Status.WAIT) { TaskError.InvalidStatus }
 
-        Task(
-            id = id,
-            name = name,
-            description = description,
-            priority = priority,
-            status = Status.WORK,
-            createdAt = createdAt,
-            deadline = deadline,
-            completedAt = completedAt
-        )
+        copy(status = Status.WORK)
     }
 
     fun markDone(timeProvider: TimeProvider): Either<TaskError, Task> = either {
@@ -92,15 +84,9 @@ class Task private constructor(
 
         val now = timeProvider.now()
 
-        Task(
-            id = id,
-            name = name,
-            description = description,
-            priority = priority,
+        copy(
             status = Status.DONE,
-            createdAt = createdAt,
-            deadline = deadline,
-            completedAt = now
+            deadline = now,
         )
     }
 
@@ -116,15 +102,11 @@ class Task private constructor(
             ensure(it.isAfter(now)) { TaskError.InvalidDeadline }
         }
 
-        Task(
-            id = id,
-            name = name,
+        copy(
             description = description ?: this@Task.description,
             priority = priority ?: this@Task.priority,
             status = status ?: this@Task.status,
-            createdAt = createdAt,
             deadline = deadline ?: this@Task.deadline,
-            completedAt = completedAt
         )
     }
 }
