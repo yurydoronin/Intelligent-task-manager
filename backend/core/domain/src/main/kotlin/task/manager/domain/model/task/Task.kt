@@ -28,7 +28,7 @@ data class Task private constructor(
     val completedAt: Instant?
 ) {
     companion object {
-        fun of(
+        fun with(
             name: Name,
             description: String?,
             priority: Priority,

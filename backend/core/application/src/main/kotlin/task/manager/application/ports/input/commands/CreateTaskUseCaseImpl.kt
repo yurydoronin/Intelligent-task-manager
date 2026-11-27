@@ -16,8 +16,8 @@ class CreateTaskUseCaseImpl(
 ) : CreateTaskUseCase {
 
     override fun execute(command: CreateTaskCommand): Either<BusinessError, Unit> = either {
-        val task = Task.of(
-            name = Name.of(command.name),
+        val task = Task.with(
+            name = Name.with(command.name),
             description = command.description,
             priority = command.priority,
             deadline = command.deadline,

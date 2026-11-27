@@ -13,7 +13,7 @@ interface GetTaskUseCase {
 }
 
 /**
- * (output DTO) List of active tasks
+ * (output DTO) List with active tasks
  */
 data class GetActiveTaskResult(
     val taskId: TaskId,

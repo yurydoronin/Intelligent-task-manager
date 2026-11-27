@@ -27,7 +27,7 @@ class GetActiveTaskController(
 }
 
 /**
- * (DTO) HTTP-Response containing the list of active tasks
+ * (DTO) HTTP-Response containing the list with active tasks
  */
 data class ActiveTaskResponse(
     private val id: UUID,

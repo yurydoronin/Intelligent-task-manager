@@ -43,7 +43,7 @@ private fun Task.toEntity() =
 private fun TaskEntity.toDomain() =
     Task.restore(
         id = TaskId(id),
-        name = Name.of(name),
+        name = Name.with(name),
         description = description,
         priority = Priority.valueOf(priority),
         status = Status.valueOf(status),

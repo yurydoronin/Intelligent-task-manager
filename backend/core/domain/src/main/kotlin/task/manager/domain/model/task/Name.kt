@@ -5,7 +5,7 @@ value class Name(
     val value: String
 ) {
     companion object {
-        fun of(value: String): Name {
+        fun with(value: String): Name {
             require(value.isNotBlank()) { "Название задачи не должно быть пустым" }
             return Name(value)
         }
